@@ -51,6 +51,17 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.ui.graphics)
     implementation("androidx.navigation:navigation-compose:2.7.7")
+    
+    // Retrofit para APIs y Microservicios (Rubrica IE 3.1.2, 3.1.3, 3.1.4)
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    
+    // DataStore para Almacenamiento Local (Rubrica Almacenamiento Local)
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+    
+    // ViewModel y Coroutines
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
+    
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

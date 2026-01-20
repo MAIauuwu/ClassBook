@@ -18,7 +18,11 @@ import androidx.compose.ui.unit.sp
 import com.duoc.appreserva.components.PrimaryButton
 
 @Composable
-fun LoginView(onLogin: (String, String) -> Unit, onRegister: () -> Unit) {
+fun LoginView(
+    onLogin: (String, String) -> Unit, 
+    onRegister: () -> Unit,
+    error: String? = null // Recibimos el error desde el ViewModel
+) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
@@ -30,7 +34,6 @@ fun LoginView(onLogin: (String, String) -> Unit, onRegister: () -> Unit) {
             .background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Simulación de Barra Superior (como en el mockup)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -55,7 +58,6 @@ fun LoginView(onLogin: (String, String) -> Unit, onRegister: () -> Unit) {
 
         Spacer(Modifier.height(20.dp))
 
-        // Tarjeta de Login
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -64,6 +66,17 @@ fun LoginView(onLogin: (String, String) -> Unit, onRegister: () -> Unit) {
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.1f))
         ) {
             Column(modifier = Modifier.padding(24.dp)) {
+                // Mensaje de Error (IE 3.1.1)
+                if (error != null) {
+                    Text(
+                        text = "no se ha podido iniciar sesion: $error",
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(bottom = 16.dp),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp
+                    )
+                }
+
                 Text("Correo electrónico", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium)
                 OutlinedTextField(
                     value = email,
@@ -71,7 +84,8 @@ fun LoginView(onLogin: (String, String) -> Unit, onRegister: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                     leadingIcon = { Icon(Icons.Default.Email, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                     placeholder = { Text("Correo electrónico") },
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    isError = error != null
                 )
 
                 Spacer(Modifier.height(16.dp))
@@ -84,7 +98,8 @@ fun LoginView(onLogin: (String, String) -> Unit, onRegister: () -> Unit) {
                     leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                     placeholder = { Text("Contraseña") },
                     visualTransformation = PasswordVisualTransformation(),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    isError = error != null
                 )
 
                 TextButton(

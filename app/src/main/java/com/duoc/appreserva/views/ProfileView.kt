@@ -75,7 +75,6 @@ fun ProfileView(
                 .verticalScroll(rememberScrollState())
         ) {
             Column(Modifier.padding(16.dp)) {
-                // Sección Calendario
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -99,7 +98,7 @@ fun ProfileView(
                         
                         Spacer(Modifier.height(24.dp))
                         Text(
-                            "Selecciona un horario",
+                            "Seleccione un horario",
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
                             fontSize = 16.sp
@@ -151,7 +150,6 @@ fun ProfileView(
 
                 Spacer(Modifier.height(24.dp))
 
-                // Sección Calificar
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f)),
@@ -216,7 +214,7 @@ fun CalendarGrid(selectedDate: LocalDate, onDateSelected: (LocalDate) -> Unit, l
     val firstOfMonth = yearMonth.atDay(1)
     val dayOfWeekOffset = firstOfMonth.dayOfWeek.value % 7
 
-    val daysOfWeek = listOf("D", "L", "M", "X", "J", "V", "S")
+    val daysOfWeek = listOf("D", "L", "M", "M", "J", "V", "S")
 
     Column {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
